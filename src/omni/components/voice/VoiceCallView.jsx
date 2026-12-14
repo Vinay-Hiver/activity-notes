@@ -103,7 +103,7 @@ export default function VoiceCallView({ inboxName, viewType = 'Mine' }) {
       )}
 
       {/* 3. Right Panel (storybook). The storybook has no Voice panel yet, so Voice uses the SMS one. */}
-      <ConversationRightPanel channel="sms" inboxName={inboxName} unassigned={viewType === 'Unassigned'} conversationId={call?.id} />
+      <ConversationRightPanel voice channel="sms" inboxName={inboxName} unassigned={viewType === 'Unassigned'} conversationId={call?.id} />
     </div>
   );
 }

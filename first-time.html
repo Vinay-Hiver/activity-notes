@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>First-time guide · Notes &amp; Activity moved</title>
+<link rel="stylesheet" href="/src/tokens/tokens.css" />
+<link rel="stylesheet" href="/src/tokens/typography.css" />
+<style>
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: var(--fontFamily); color: var(--slateTextBody); background: var(--slateSurfaceSubtle); font-size: 13px; line-height: 20px; display: flex; flex-direction: column; overflow: hidden; }
+button { font-family: inherit; cursor: pointer; }
+svg { flex: none; }
+
+/* ---------- Prototype toolbar ---------- */
+.bar { flex: none; display: flex; align-items: center; gap: 16px; padding: 10px 16px; background: var(--slateSurfaceWhite); border-bottom: 1px solid var(--slateBorderLight); flex-wrap: wrap; }
+.bar__title { font-weight: var(--fontWeightMedium); color: var(--slateTextTitle); font-size: 14px; margin-right: 4px; }
+.bar__title small { display: block; font-weight: 400; font-size: 12px; color: var(--slateTextSubtle); line-height: 16px; }
+.seg { display: flex; padding: 3px; gap: 2px; border-radius: 8px; background: var(--slateSurfaceSlate150); }
+.seg button { border: 0; background: none; padding: 5px 12px; border-radius: 6px; font-size: 13px; line-height: 18px; color: var(--slateTextBody); white-space: nowrap; }
+.seg button:hover { background: var(--slateSurfaceSubtle100Hover); }
+.seg button.is-on { background: var(--slateSurfaceWhite); color: var(--slateTextTitle); font-weight: var(--fontWeightMedium); box-shadow: 0 1px 2px color-mix(in srgb, var(--slateTextTitle) 14%, transparent); }
+.seg button .rec { font-size: 10px; margin-left: 4px; padding: 0 5px; border-radius: 8px; background: var(--primaryBorderSubtle); color: var(--primaryTextLabel); }
+.bar__label { font-size: 12px; color: var(--slateTextSubtle); margin-right: -8px; }
+.btn { border: 1px solid var(--slateBorderLight); background: var(--slateSurfaceWhite); border-radius: 6px; padding: 5px 12px; font-size: 13px; line-height: 18px; color: var(--slateTextBody); display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { background: var(--slateSurfaceSubtle100Hover); }
+.btn--primary { background: var(--primarySurfaceDefault); border-color: var(--primarySurfaceDefault); color: var(--slateSurfaceWhite); }
+.btn--primary:hover { background: var(--primarySurfaceMildDark); }
+.btn--ghost { border-color: transparent; background: none; color: var(--primaryBorderDefault); }
+.btn--ghost:hover { background: var(--primarySurfaceSubtle); }
+.spacer { flex: 1; }
+.note-line { flex: none; padding: 8px 16px; font-size: 12px; background: var(--primarySurfaceSubtle); color: var(--primaryTextLabel); border-bottom: 1px solid var(--primaryBorderSubtle); }
+
+/* ---------- Mock app ---------- */
+.stage { flex: 1; min-height: 0; padding: 16px; display: flex; }
+.app { flex: 1; min-width: 0; display: flex; border: 1px solid var(--slateBorderLight); border-radius: 10px; overflow: hidden; background: var(--slateSurfaceWhite); }
+.detail { flex: 1; min-width: 0; display: flex; flex-direction: column; border-right: 1px solid var(--slateBorderMild); position: relative; }
+.dhead { flex: none; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border-bottom: 1px solid var(--slateBorderMild); color: var(--slateTextSubtle); font-size: 12px; }
+.subject { flex: none; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--slateBorderMild); position: relative; }
+.subject h1 { margin: 0; font: var(--fontWeightMedium) 18px/24px var(--fontFamily); color: var(--slateTextTitle); }
+.ibtn { width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; display: flex; align-items: center; justify-content: center; color: var(--slateTextSubtle); padding: 0; }
+.ibtn:hover, .ibtn.is-on { background: var(--slateSurfaceSubtle100Hover); }
+.menu { position: absolute; right: 12px; top: 42px; z-index: 20; width: 208px; padding: 4px; border: 1px solid var(--slateBorderLight); border-radius: 8px; background: var(--slateSurfaceWhite); box-shadow: 0 10px 15px -3px color-mix(in srgb, var(--slateTextTitle) 10%, transparent), 0 4px 6px -4px color-mix(in srgb, var(--slateTextTitle) 10%, transparent); }
+.menu button { width: 100%; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 0; background: none; border-radius: 6px; text-align: left; font-size: 13px; line-height: 20px; color: var(--slateTextBody); }
+.menu button:hover { background: var(--slateSurfaceSubtle100Hover); }
+.menu .tick { margin-left: auto; color: var(--primaryBorderDefault); font-size: 12px; }
+.menu hr { border: 0; border-top: 1px solid var(--slateBorderMild); margin: 4px 0; }
+
+.thread { flex: 1; overflow-y: auto; background: var(--slateSurfaceSubtle); padding: 16px 16px 40px; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
+.avatar { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 90px; color: var(--slateSurfaceWhite); font-weight: var(--fontWeightMedium); font-size: 15px; flex: none; }
+.av-blue { background: var(--pastelLightBlueBorderDefault); } .av-red { background: var(--pastelRed400); } .av-violet { background: var(--pastelVioletBorderDefault); } .av-orange { background: var(--pastelOrangeBorderDefault); }
+.msg { background: var(--slateSurfaceWhite); border: 1px solid var(--slateBorderLight); border-radius: 8px; padding: 12px 16px; }
+.msg__top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.msg__who { flex: 1; min-width: 0; } .msg__who b { color: var(--slateTextTitle); font-weight: var(--fontWeightMedium); } .msg__who span { display: block; font-size: 12px; color: var(--slateTextSubtle); line-height: 16px; }
+.msg__time { font-size: 12px; color: var(--slateTextSubtle); }
+.msg p { margin: 0 0 8px; color: var(--slateTextBody); } .msg p:last-child { margin: 0; }
+
+.note { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid var(--pastelYellowBorderLight); border-radius: 8px; background: var(--pastelYellowSurfaceSubtle); }
+.note__top { display: flex; align-items: center; gap: 8px; }
+.note__top b { color: var(--slateTextBody); font-weight: var(--fontWeightMedium); } .note__top span { color: var(--slateTextSubtle); } .note__top .t { margin-left: auto; font-size: 12px; }
+.note__body { margin: 0; padding-left: 40px; color: var(--slateTextBody); } .mention { color: var(--primaryBorderDefault); }
+.note .avatar { width: 28px; height: 28px; font-size: 13px; }
+
+.act { display: flex; flex-direction: column; gap: 6px; padding: 12px 12px 12px 13px; }
+.act__row { display: flex; align-items: center; gap: 8px; color: var(--slateTextBody); padding: 2px 0; }
+.act__row p { margin: 0; }
+.act__row .t { margin-left: auto; font-size: 12px; color: var(--slateTextSubtle); opacity: 0; transition: opacity .12s; }
+.act__row:hover .t { opacity: 1; }
+.link { padding: 0; border: 0; background: none; color: var(--primaryBorderDefault); font-size: 13px; line-height: 20px; }
+.link:hover { text-decoration: underline; }
+
+.composer { flex: none; display: flex; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--slateBorderMild); background: var(--slateSurfaceWhite); }
+.hint { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px dashed var(--slateBorderDefault); border-radius: 8px; color: var(--slateTextSubtle); background: var(--slateSurfaceWhite); }
+.hint > div { flex: 1; } .hint b { color: var(--slateTextTitle); font-weight: var(--fontWeightMedium); }
+.hide-note .note, .hide-act .act { display: none; }
+
+/* Highlight when "Show me" points somewhere */
+.pulse { animation: pulse 1.1s ease-in-out 2; border-radius: 8px; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 4px var(--primaryBorderLighter); } }
+
+/* ---------- Right panel ---------- */
+.rp { width: 320px; flex: none; display: flex; flex-direction: column; background: var(--slateSurfaceWhite); overflow-y: auto; }
+.rp__head { flex: none; height: 44px; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--slateBorderMild); font-weight: var(--fontWeightMedium); color: var(--slateTextTitle); }
+.sec { border-bottom: 1px solid var(--slateBorderMild); padding: 12px 16px; }
+.sec__title { display: flex; align-items: center; gap: 8px; font-weight: var(--fontWeightMedium); color: var(--slateTextTitle); margin-bottom: 8px; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; } .kv span { color: var(--slateTextSubtle); } .kv b { font-weight: var(--fontWeightMedium); color: var(--slateTextTitle); }
+
+/* Guide: right-panel pointer */
+.moved { margin: 12px 16px; padding: 12px; border-radius: 8px; border: 1px solid var(--primaryBorderLighter); background: var(--primarySurfaceSubtle); display: flex; flex-direction: column; gap: 8px; }
+.moved__top { display: flex; align-items: center; gap: 8px; font-weight: var(--fontWeightMedium); color: var(--primaryTextLabel); }
+.moved p { margin: 0; color: var(--slateTextBody); }
+.moved__actions { display: flex; gap: 8px; margin-top: 2px; }
+.pill { font-size: 10px; line-height: 16px; padding: 0 6px; border-radius: 8px; background: var(--primarySurfaceDefault); color: var(--slateSurfaceWhite); font-weight: var(--fontWeightMedium); }
+
+/* Guide: banner */
+.banner { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--primarySurfaceSubtle); border-bottom: 1px solid var(--primaryBorderSubtle); color: var(--primaryTextLabel); }
+.banner p { margin: 0; flex: 1; color: var(--slateTextBody); } .banner p b { color: var(--slateTextTitle); font-weight: var(--fontWeightMedium); }
+
+/* Guide: modal */
+.scrim { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--slateTextTitle) 45%, transparent); animation: fade .15s ease; }
+@keyframes fade { from { opacity: 0; } }
+.modal { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; border-radius: 12px; background: var(--slateSurfaceWhite); box-shadow: 0 20px 40px color-mix(in srgb, var(--slateTextTitle) 25%, transparent); }
+.modal__head { padding: 20px 24px 4px; } .modal__head h2 { margin: 0 0 4px; font: var(--fontWeightMedium) 18px/26px var(--fontFamily); color: var(--slateTextTitle); } .modal__head p { margin: 0; color: var(--slateTextSubtle); }
+.modal__body { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 24px; }
+.modal__foot { display: flex; align-items: center; gap: 8px; padding: 12px 24px 20px; justify-content: flex-end; }
+.ba { border: 1px solid var(--slateBorderLight); border-radius: 8px; overflow: hidden; background: var(--slateSurfaceSubtle); display: flex; flex-direction: column; }
+.ba__tag { padding: 6px 12px; font-size: 12px; font-weight: var(--fontWeightMedium); background: var(--slateSurfaceWhite); border-bottom: 1px solid var(--slateBorderLight); color: var(--slateTextSubtle); }
+.ba--now .ba__tag { color: var(--primaryTextLabel); background: var(--primarySurfaceSubtle); }
+.ba__body { padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 190px; font-size: 12px; line-height: 18px; }
+.ba .mini { border: 1px solid var(--slateBorderLight); border-radius: 6px; background: var(--slateSurfaceWhite); padding: 8px; color: var(--slateTextSubtle); }
+.ba .mini.note { background: var(--pastelYellowSurfaceSubtle); border-color: var(--pastelYellowBorderLight); color: var(--slateTextBody); padding: 8px; }
+.ba .split { display: grid; grid-template-columns: 1fr 96px; gap: 8px; flex: 1; }
+.ba .col { display: flex; flex-direction: column; gap: 6px; }
+.ba .mini.focus { outline: 2px solid var(--primaryBorderDefault); }
+.arrow { position: absolute; }
+
+/* Guide: spotlight tour */
+.tour { position: fixed; inset: 0; z-index: 200; }
+.tour__block { position: absolute; inset: 0; }
+.tour__spot { position: fixed; border-radius: 8px; box-shadow: 0 0 0 9999px color-mix(in srgb, var(--slateTextTitle) 55%, transparent), 0 0 0 2px var(--primaryBorderDefault); pointer-events: none; transition: left .25s, top .25s, width .25s, height .25s; }
+.pop { position: fixed; width: 300px; padding: 16px; border-radius: 10px; background: var(--slateSurfaceWhite); box-shadow: 0 20px 40px color-mix(in srgb, var(--slateTextTitle) 30%, transparent); transition: left .25s, top .25s; }
+.pop h3 { margin: 0 0 4px; font: var(--fontWeightMedium) 15px/22px var(--fontFamily); color: var(--slateTextTitle); }
+.pop p { margin: 0 0 12px; color: var(--slateTextBody); }
+.pop__foot { display: flex; align-items: center; gap: 8px; }
+.dots { display: flex; gap: 4px; flex: 1; } .dots i { width: 6px; height: 6px; border-radius: 6px; background: var(--slateBorderLight); } .dots i.on { background: var(--primaryBorderDefault); width: 16px; }
+
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 300; padding: 8px 14px; border-radius: 8px; background: var(--slateTextTitle); color: var(--slateSurfaceWhite); font-size: 13px; animation: fade .2s ease; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar__title">First-time guide<small>Email channel · Notes &amp; Activity moved to the timeline</small></div>
+  <span class="bar__label">Solution</span>
+  <div class="seg" id="variants"></div>
+  <span class="bar__label">Channel</span>
+  <div class="seg" id="channels"></div>
+  <span class="bar__label">Conversation</span>
+  <div class="seg" id="contents"></div>
+  <span class="bar__label">Customer</span>
+  <div class="seg" id="customers"></div>
+  <div class="spacer"></div>
+  <button class="btn" id="replay">↺ Replay as first visit</button>
+</div>
+<div class="note-line" id="caption"></div>
+
+<div class="stage"><div class="app" id="app"></div></div>
+<div id="layer"></div>
+
+<script type="module">
+import { iconData } from '/src/icons/iconData.ts';
+
+const icon = (name, size = 16) => {
+  const drawn = iconData[name][size] ? size : Object.keys(iconData[name]).map(Number).sort((a, b) => Math.abs(a - size) - Math.abs(b - size))[0];
+  const els = (iconData[name][drawn] || []).map(([tag, attrs]) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('');
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${drawn} ${drawn}" fill="none" aria-hidden="true">${els}</svg>`;
+};
+// The same pulse line the app uses for "Hide activity" (the HOT set has no activity icon).
+const pulseIcon = (s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const img = (src, s = 16) => `<img src="${src}" width="${s}" height="${s}" alt="" />`;
+
+const VARIANTS = [
+  { id: 'today', label: '0 · Today (no guide)', caption: 'The problem: an existing customer opens a conversation and Activity & Notes are gone from the right panel, with nothing saying where they went.' },
+  { id: 'pointer', label: '1 · Right-panel pointer', caption: 'Catches people where they already look. The old Activity & Notes slot becomes a "moved" card; "Show me" scrolls to the timeline and highlights it.' },
+  { id: 'tour', label: '2 · Spotlight tour', caption: 'Four steps on first open: where it used to be, notes, activity, and how to hide them. Skip any time.' },
+  { id: 'banner', label: '3 · Banner', caption: 'Lightest option. One line above the thread, dismissed with "Got it". "See what\'s new" opens the before/after.' },
+  { id: 'modal', label: '4 · Before / after modal', caption: 'A one-time modal showing the old right panel next to the new timeline. "Take me there" closes it and highlights the notes.' },
+  { id: 'combo', label: 'Recommended: 1 + 2', rec: true, caption: 'Pointer stays in the right panel (where the eye goes) and the tour runs once on first open to teach notes, activity and Hide. Dismiss either and it never returns.' },
+];
+
+const S = { variant: 'today', customer: 'existing', content: 'full', channel: 'email', done: {}, expanded: false, menu: false, hideNotes: false, hideActivity: false, tourStep: -1, modal: false, toast: '' };
+
+const CHANNELS = [
+  { id: 'email', label: 'Email', old: true, head: 'Support Inbox', subject: 'Refund for order #48213' },
+  { id: 'slack', label: 'Slack', old: true, head: 'Slack · #support-billing', subject: '#support-billing · Alice Johnson' },
+  { id: 'voice', label: 'Voice', old: true, head: 'Voice · Inbound call', subject: 'Call with Alice Johnson · 4:12' },
+  { id: 'chat', label: 'Chat', old: false, head: 'Chat · Website', subject: 'Chat with Alice Johnson' },
+  { id: 'whatsapp', label: 'WhatsApp', old: false, head: 'WhatsApp · +1 555 0142', subject: 'WhatsApp · Alice Johnson' },
+  { id: 'sms', label: 'SMS', old: false, head: 'SMS · +1 555 0142', subject: 'SMS · Alice Johnson' },
+];
+const chan = () => CHANNELS.find((c) => c.id === S.channel);
+const guideOn = () => S.customer === 'existing' && chan().old && S.variant !== 'today';
+const hasNotes = () => S.content === 'full' || S.content === 'notes';
+const hasAct = () => S.content === 'full' || S.content === 'nonotes';
+const active = (v) => S.customer === 'existing' && chan().old && !S.done[v] && (S.variant === v || (S.variant === 'combo' && (v === 'pointer' || v === 'tour')));
+
+const tourSteps = () => [
+  { target: '.rp', side: 'left', title: 'Activity & Notes have moved', body: 'They used to live in this panel. Now they sit in the conversation itself, in the order they happened.' },
+  hasNotes()
+    ? { target: '#note1', side: 'right', scroll: true, title: 'Notes appear between messages', body: 'Each note sits where it was written. Open it to reply, pin it or @mention a teammate.' }
+    : { target: '#addnote', side: 'top', title: 'Notes start here', body: 'This conversation has no notes yet. Add one here and it appears in the timeline, between the messages.' },
+  ...(hasAct() ? [{ target: '#act1', side: 'right', scroll: true, title: 'Activity is grouped, never removed', body: 'Changes between two messages fold into one line. Click "+1 more activity" to see every event with its time.' }] : []),
+  { target: '#menu', side: 'left', menu: true, title: 'Want it quieter?', body: 'Use Hide notes or Hide activity in this menu any time. Your choice is only for you.' },
+];
+
+const app = document.getElementById('app');
+
+function thread() {
+  const acts = S.expanded
+    ? `<div class="act__row">${icon('layering', 14)}<p>Conversation received in Support Inbox</p><span class="t">Feb 2, 10:12 AM</span></div>
+       <div class="act__row">${icon('tag', 14)}<p>Michael Scott applied Billing and Refund tags</p><span class="t">Feb 2, 10:20 AM</span></div>
+       <div class="act__row">${icon('layering', 14)}<p>Michael Scott changed status to Pending</p><span class="t">Feb 2, 10:21 AM</span></div>
+       <div class="act__row">${icon('assigned', 14)}<p>Michael Scott assigned to Jim Halpert</p><span class="t">Feb 2, 10:22 AM</span></div>
+       <button class="link" data-act="collapse" style="align-self:flex-start">See less</button>`
+    : `<div class="act__row">${icon('layering', 14)}<p>2 tags added, status changed</p><button class="link" data-act="expand">+1 more activity</button></div>`;
+  const msg1 = `<div class="msg"><div class="msg__top"><span class="avatar av-blue">A</span><div class="msg__who"><b>Alice Johnson</b><span>alice@dundermifflin.com</span></div><span class="msg__time">Feb 2, 10:12 AM</span></div>
+    <p>Hi team, I was charged twice for order #48213. Could you refund the duplicate payment?</p><p>Thanks, Alice</p></div>`;
+  if (S.content === 'empty') {
+    const hint = guideOn()
+      ? `<div class="hint">${icon('note')}<div><b>No notes or activity yet</b><br/>They will appear here, in the order they happen, instead of the right panel.</div><button class="btn" data-act="add-note">Add a note</button></div>` : '';
+    return msg1 + hint;
+  }
+  const note1 = hasNotes() ? `<div class="note" id="note1"><div class="note__top"><span class="avatar av-red">M</span><b>Michael Scott</b><span>added a note</span><span class="t">Feb 2, 10:30 AM</span></div>
+    <p class="note__body">Checked their account: this looks related to last week's billing change. <span class="mention">@Jim Halpert</span> can you confirm before we reply?</p></div>` : '';
+  const note2 = hasNotes() ? `<div class="note"><div class="note__top"><span class="avatar av-violet">J</span><b>Jim Halpert</b><span>added a note</span><span class="t">Feb 2, 11:05 AM</span></div>
+    <p class="note__body">Refund issued from Stripe. Closing this one.</p></div>` : '';
+  return msg1 + (hasAct() ? `<div class="act" id="act1">${acts}</div>` : '') + note1 + `
+  <div class="msg"><div class="msg__top"><span class="avatar av-violet">J</span><div class="msg__who"><b>Jim Halpert</b><span>to Alice Johnson</span></div><span class="msg__time">Feb 2, 11:02 AM</span></div>
+    <p>Hi Alice, thanks for flagging. I've confirmed the duplicate charge and started the refund. It takes 3–5 business days.</p></div>
+  ${hasAct() ? `<div class="act"><div class="act__row">${icon('layering', 14)}<p>Jim Halpert changed status to Closed</p><span class="t">Feb 2, 11:04 AM</span></div></div>` : ''}` + note2;
+}
+
+function rightPanel() {
+  const callout = active('pointer') ? `
+    <div class="moved" id="moved">
+      <div class="moved__top">${img('/src/omni/icons/activity-notes.svg')} Activity &amp; Notes moved <span class="pill">New</span></div>
+      <p>${S.content === 'empty' ? 'They now appear in the conversation. This one has none yet; new notes and activity will show up there.' : 'They now appear in the conversation, right where they happened.'}</p>
+      <div class="moved__actions"><button class="btn btn--primary" data-act="show">${S.content === 'empty' ? 'Show me where' : 'Show me'}</button><button class="btn btn--ghost" data-act="dismiss-pointer">Got it</button></div>
+    </div>` : '';
+  return `
+  <aside class="rp"><div class="rp__head">Details</div>
+    <div class="sec"><div class="sec__title">${icon('contact')} Contact</div><div class="kv"><span>Name</span><b>Alice Johnson</b></div><div class="kv"><span>Email</span><b>alice@dundermifflin.com</b></div></div>
+    <div class="sec"><div class="sec__title">${icon('building')} Account</div><div class="kv"><span>Company</span><b>Dunder Mifflin</b></div><div class="kv"><span>Plan</span><b>Pro Annual</b></div></div>
+    <div class="sec"><div class="sec__title">${icon('document')} Custom fields</div><div class="kv"><span>Order number</span><b>48213</b></div><div class="kv"><span>Refund amount</span><b>$129</b></div></div>
+    ${callout}
+  </aside>`;
+}
+
+function menu() {
+  if (!S.menu) return '';
+  return `<div class="menu" id="menu">
+    <button>${icon('reply')} Reply</button><button>${icon('replyall')} Reply all</button><button>${icon('forward')} Forward</button><hr/>
+    <button data-act="hide-notes">${icon('note')} Hide notes ${S.hideNotes ? '<span class="tick">On</span>' : ''}</button>
+    <button data-act="hide-activity">${pulseIcon()} Hide activity ${S.hideActivity ? '<span class="tick">On</span>' : ''}</button></div>`;
+}
+
+function banner() {
+  if (!active('banner')) return '';
+  return `<div class="banner">${icon('info')}<p><b>Notes and activity now appear in the conversation timeline.</b> They used to be in the right panel.</p>
+    <button class="btn btn--ghost" data-act="open-modal">See what's new</button><button class="btn" data-act="dismiss-banner">Got it</button></div>`;
+}
+
+function modal() {
+  if (!S.modal) return '';
+  return `<div class="scrim" data-act="close-modal"><div class="modal" role="dialog" aria-label="Notes and activity moved">
+    <div class="modal__head"><h2>Notes and activity now live in the conversation</h2><p>Same content, now in the order it happened. Nothing was removed from your history.</p></div>
+    <div class="modal__body">
+      <div class="ba"><div class="ba__tag">Before · right panel</div><div class="ba__body">
+        <div class="split"><div class="col"><div class="mini">Message from Alice</div><div class="mini">Reply from Jim</div></div>
+          <div class="col"><div class="mini focus"><b>Activity &amp; Notes</b><br/>Note · Michael<br/>Tags added<br/>Status changed</div></div></div></div></div>
+      <div class="ba ba--now"><div class="ba__tag">Now · conversation timeline</div><div class="ba__body">
+        <div class="mini">Message from Alice</div>
+        <div class="mini">${icon('layering', 14)} 2 tags added, status changed <span style="color:var(--primaryBorderDefault)">+1 more activity</span></div>
+        <div class="mini note focus"><b>Michael</b> · Checked their account…</div>
+        <div class="mini">Reply from Jim</div></div></div>
+    </div>
+    <div class="modal__foot"><button class="btn" data-act="close-modal">Got it</button><button class="btn btn--primary" data-act="take-me">Take me there</button></div></div></div>`;
+}
+
+function render(keepScroll = true) {
+  const th = app.querySelector('.thread');
+  const top = th ? th.scrollTop : 0;
+  app.innerHTML = `
+    <section class="detail">
+      <div class="dhead"><span>${chan().head} · Alice Johnson</span><span>1 of 24</span></div>
+      <div class="subject"><h1>${chan().subject}</h1><button class="ibtn ${S.menu ? 'is-on' : ''}" id="kebab" data-act="menu" aria-label="More">${img('/src/omni/assets/icons/kebab-menu.svg')}</button>${menu()}</div>
+      ${banner()}
+      <div class="thread ${S.hideNotes ? 'hide-note' : ''} ${S.hideActivity ? 'hide-act' : ''}">${thread()}</div>
+      <div class="composer"><button class="btn" id="reply">${icon('reply')} Reply</button><button class="btn" id="addnote" data-act="add-note">${icon('note')} Add note</button></div>
+    </section>${rightPanel()}`;
+  if (keepScroll) { const t = app.querySelector('.thread'); t.style.scrollBehavior = 'auto'; t.scrollTop = top; t.style.scrollBehavior = ''; }
+  document.getElementById('layer').querySelectorAll('.scrim').forEach((n) => n.remove());
+  document.getElementById('layer').insertAdjacentHTML('afterbegin', modal());
+  drawChrome();
+}
+
+function drawChrome() {
+  document.getElementById('variants').innerHTML = VARIANTS.map((v) => `<button class="${S.variant === v.id ? 'is-on' : ''}" data-variant="${v.id}">${v.label}${v.rec ? '<span class="rec">Best</span>' : ''}</button>`).join('');
+  document.getElementById('customers').innerHTML = [['existing', 'Existing (< $400 MRR)'], ['new', 'New account']].map(([id, l]) => `<button class="${S.customer === id ? 'is-on' : ''}" data-customer="${id}">${l}</button>`).join('');
+  document.getElementById('channels').innerHTML = CHANNELS.map((c) => `<button class="${S.channel === c.id ? 'is-on' : ''}" data-channel="${c.id}">${c.label}</button>`).join('');
+  document.getElementById('contents').innerHTML = [['full', 'Notes + activity'], ['notes', 'Notes only'], ['nonotes', 'Activity only'], ['empty', 'Empty']].map(([id, l]) => `<button class="${S.content === id ? 'is-on' : ''}" data-content="${id}">${l}</button>`).join('');
+  const v = VARIANTS.find((x) => x.id === S.variant);
+  document.getElementById('caption').textContent = !chan().old ? `${chan().label} never had Activity & Notes in the right panel, so nothing moved and no "moved" guide is shown. Customers there see them in the timeline as a new feature.` : S.customer === 'new' ? 'New accounts get notes and activity in the timeline from day one, so no guide is shown. The right panel never had them.' : v.caption;
+}
+
+/* ---------- Tour ---------- */
+let raf = 0;
+function startTour(step = 0) {
+  S.tourStep = step;
+  const steps = tourSteps(), s = steps[step];
+  S.menu = !!s.menu; if (s.menu) { S.hideNotes = false; S.hideActivity = false; }
+  render();
+  const layer = document.getElementById('layer');
+  layer.querySelector('.tour')?.remove();
+  layer.insertAdjacentHTML('beforeend', `<div class="tour"><div class="tour__block"></div><div class="tour__spot"></div>
+    <div class="pop"><h3>${s.title}</h3><p>${s.body}</p>
+      <div class="pop__foot"><div class="dots">${steps.map((_, i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>
+        ${step > 0 ? '<button class="btn" data-act="tour-back">Back</button>' : '<button class="btn btn--ghost" data-act="tour-skip">Skip</button>'}
+        <button class="btn btn--primary" data-act="tour-next">${step === steps.length - 1 ? 'Done' : 'Next'}</button></div></div></div>`);
+  const t = () => document.querySelector(s.target);
+  if (s.scroll) t()?.scrollIntoView({ block: 'center' });
+  cancelAnimationFrame(raf);
+  const follow = () => {
+    const el = t(), spot = document.querySelector('.tour__spot'), pop = document.querySelector('.pop');
+    if (!el || !spot) return;
+    const r = el.getBoundingClientRect(), pad = 6;
+    Object.assign(spot.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+    const pw = 300, ph = pop.offsetHeight, vw = innerWidth, vh = innerHeight;
+    let x = s.side === 'left' ? r.left - pw - 20 : s.side === 'top' ? r.left : r.right + 20;
+    if (x < 12 || x + pw > vw - 12) x = Math.min(Math.max(r.left + r.width / 2 - pw / 2, 12), vw - pw - 12);
+    let y = s.side === 'top' ? Math.max(r.top - ph - 20, 12) : Math.min(Math.max(r.top, 12), vh - ph - 12);
+    if (s.side === 'right' && r.width > vw * 0.5) { x = Math.min(r.left + 24, vw - pw - 12); y = Math.min(r.bottom + 14, vh - ph - 12); }
+    Object.assign(pop.style, { left: x + 'px', top: y + 'px' });
+    raf = requestAnimationFrame(follow);
+  };
+  follow();
+}
+function endTour(markDone = true) {
+  cancelAnimationFrame(raf);
+  document.querySelector('.tour')?.remove();
+  S.tourStep = -1; S.menu = false;
+  if (markDone) S.done.tour = true;
+  render();
+}
+
+/* ---------- Actions ---------- */
+function toast(msg) { document.querySelector('.toast')?.remove(); document.body.insertAdjacentHTML('beforeend', `<div class="toast">${msg}</div>`); setTimeout(() => document.querySelector('.toast')?.remove(), 2200); }
+function highlight() {
+  S.hideNotes = false; S.hideActivity = false; render();
+  const n = document.getElementById('note1'), a = document.getElementById('act1');
+  (n || a || document.querySelector('.hint'))?.scrollIntoView({ block: 'center' });
+  const targets = [a, n].filter(Boolean);
+  if (!targets.length) targets.push(document.getElementById('addnote'), document.querySelector('.hint'));
+  targets.filter(Boolean).forEach((el) => { el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); });
+}
+function enterVariant(id) {
+  S.variant = id; S.done = {}; S.expanded = false; S.menu = false; S.modal = false; S.hideNotes = false; S.hideActivity = false;
+  cancelAnimationFrame(raf); document.querySelector('.tour')?.remove(); S.tourStep = -1;
+  render(false);
+  if (S.customer === 'existing' && chan().old) {
+    if (id === 'modal') { S.modal = true; render(); }
+    if (id === 'tour' || id === 'combo') setTimeout(() => startTour(0), 350);
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const variant = e.target.closest('[data-variant]'); if (variant) return enterVariant(variant.dataset.variant);
+  const ch = e.target.closest('[data-channel]'); if (ch) { S.channel = ch.dataset.channel; return enterVariant(S.variant); }
+  const cont = e.target.closest('[data-content]'); if (cont) { S.content = cont.dataset.content; return enterVariant(S.variant); }
+  const cust = e.target.closest('[data-customer]'); if (cust) { S.customer = cust.dataset.customer; return enterVariant(S.variant); }
+  if (e.target.closest('#replay')) return enterVariant(S.variant);
+  const el = e.target.closest('[data-act]');
+  if (el?.classList.contains('scrim') && e.target !== el) return; // click inside the modal body
+  if (!el) { if (S.menu && S.tourStep < 0 && !e.target.closest('.menu')) { S.menu = false; render(); } return; }
+  const act = el.dataset.act;
+  if (act === 'expand') { S.expanded = true; render(); }
+  else if (act === 'collapse') { S.expanded = false; render(); }
+  else if (act === 'menu') { if (S.tourStep < 0) { S.menu = !S.menu; render(); } }
+  else if (act === 'hide-notes') { S.hideNotes = !S.hideNotes; S.menu = false; render(); }
+  else if (act === 'hide-activity') { S.hideActivity = !S.hideActivity; S.menu = false; render(); }
+  else if (act === 'show') { highlight(); }
+  else if (act === 'add-note') { toast('The note composer opens here (not part of this prototype).'); }
+  else if (act === 'dismiss-pointer') { S.done.pointer = true; render(); toast('Got it. We won\'t show this again.'); }
+  else if (act === 'dismiss-banner') { S.done.banner = true; render(); toast('Got it. We won\'t show this again.'); }
+  else if (act === 'open-modal') { S.modal = true; render(); }
+  else if (act === 'close-modal') { S.modal = false; S.done.modal = true; render(); }
+  else if (act === 'take-me') { S.modal = false; S.done.modal = true; S.done.banner = true; highlight(); }
+  else if (act === 'tour-next') { S.tourStep === tourSteps().length - 1 ? (endTour(), toast('Tour finished. Replay it from the top bar.')) : startTour(S.tourStep + 1); }
+  else if (act === 'tour-back') startTour(S.tourStep - 1);
+  else if (act === 'tour-skip') endTour();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (S.tourStep >= 0) endTour(); else if (S.modal) { S.modal = false; render(); } } });
+
+render(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+/* migration-1: what the Activity & Notes section shows when opened. */
+.mn-notice { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 8px; padding: 12px; border: 1px solid var(--slateBorderLight); border-radius: 8px; background: var(--slateSurfaceSubtle); font: 13px/20px var(--fontFamily); color: var(--slateTextBody); }
+.mn-notice p { margin: 0; }
+.mn-notice__actions { display: flex; gap: 8px; }

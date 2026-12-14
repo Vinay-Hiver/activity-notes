@@ -15,6 +15,10 @@ import { useState } from 'react';
 import { conversationsData } from './data/emailConversations';
 import { INITIAL_VIEWS_BY_INBOX } from './data/dummyViews';
 import { useCurrentUser } from './CurrentUser';
+import { usePreviewState, clearPreviewState } from './usePreviewState';
+import { EmptyState } from '../patterns/EmptyState';
+import { Button } from '../components/Button';
+import { Icon } from '../icons/Icon';
 
 
 // Fallback dummy threads for views (e.g. Team, Tickets, Pending, Closed,
@@ -126,6 +130,7 @@ function App() {
   }, [activeFilter.inbox, activeFilter.type]);
 
   const location = useLocation();
+  const previewState = usePreviewState();
   React.useEffect(() => {
     // Each route/page sets its own title (e.g. SettingsPage). Only own the
     // mailbox title here so this always-mounted component doesn't clobber it.
@@ -158,7 +163,16 @@ function App() {
               onFilterChange={setActiveFilter}
               activeRole={activeRole}
             />
-            {VOICE_INBOXES.includes(activeFilter.inbox) ? (
+            {previewState === 'error' ? (
+              <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--slateSurfaceWhite)' }}>
+                <EmptyState
+                  icon={<Icon name="alerttriangle" size={32} />}
+                  title="Couldn't load conversations"
+                  description={`Something went wrong while loading ${activeFilter.inbox}. Check your connection and try again.`}
+                  action={<Button size="sm" iconLeft={<Icon name="refresh" size={16} />} onClick={clearPreviewState}>Try again</Button>}
+                />
+              </main>
+            ) : VOICE_INBOXES.includes(activeFilter.inbox) ? (
               <VoiceCallView key={`${activeFilter.inbox}|${activeFilter.type}`} inboxName={activeFilter.inbox} viewType={activeFilter.type} />
             ) : CHANNEL_BY_INBOX[activeFilter.inbox] ? (
               <ChannelChatView key={`${activeFilter.inbox}|${activeFilter.type}`} inboxName={activeFilter.inbox} viewType={activeFilter.type} />

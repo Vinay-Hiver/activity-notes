@@ -1,0 +1,19 @@
+/* The one-time "Notes & Activity moved" guide: a three-step spotlight tour. */
+.mg-tour { position: fixed; inset: 0; z-index: 10000; font-family: var(--fontFamily); }
+.mg-tour__block { position: absolute; inset: 0; }
+.mg-tour__spot { position: fixed; border-radius: 8px; box-shadow: 0 0 0 9999px color-mix(in srgb, var(--slateTextTitle) 55%, transparent); pointer-events: none; transition: left .25s, top .25s, width .25s, height .25s; }
+.mg-tour__pop { position: fixed; width: 300px; padding: 16px; border-radius: 10px; background: var(--slateSurfaceWhite); box-shadow: 0 20px 40px color-mix(in srgb, var(--slateTextTitle) 30%, transparent); transition: left .25s, top .25s; }
+.mg-tour__pop h3 { margin: 0 0 4px; font: var(--fontWeightMedium) 15px/22px var(--fontFamily); color: var(--slateTextTitle); }
+.mg-tour__pop p { margin: 0 0 12px; font: 13px/20px var(--fontFamily); color: var(--slateTextBody); }
+.mg-tour__foot { display: flex; align-items: center; gap: 8px; }
+.mg-tour__dots { display: flex; flex: 1; gap: 4px; }
+.mg-tour__dots i { width: 6px; height: 6px; border-radius: 6px; background: var(--slateBorderLight); }
+.mg-tour__dots i.is-on { width: 16px; background: var(--primaryBorderDefault); }
+
+/* migration-2: the dim, the highlight and the card dissolve in. */
+.mg-tour--fade { animation: mg-tour-in .45s ease-out both; }
+@keyframes mg-tour-in { from { opacity: 0; } to { opacity: 1; } }
+/* migration-2: the highlight and card glide between steps 30% slower (.25s -> .36s). */
+.mg-tour--fade .mg-tour__spot, .mg-tour--fade .mg-tour__pop { transition-duration: .36s; }
+/* migration-2: "1 of 2" instead of dots. */
+.mg-tour__count { flex: 1; font: 12px/18px var(--fontFamily); color: var(--slateTextSubtle); }

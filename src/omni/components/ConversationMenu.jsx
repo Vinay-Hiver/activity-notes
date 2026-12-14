@@ -3,6 +3,10 @@ import { Dropdown } from '../../components/Dropdown';
 import { Popover } from '../../components/Popover';
 import { Icon } from '../../icons/Icon';
 import { THREAD_VIEW_OPTIONS, useThreadView } from '../ThreadView';
+import { useActivityNotesPanel } from '../ActivityNotesPanel';
+
+// On every migration page the menu is just Hide notes and Hide activity, plus Open in new tab on Email (`openInNewTab`).
+const OPEN_IN_NEW_TAB = { value: 'open-in-new-tab', label: 'Open in new tab', icon: 'newtab' };
 import './ConversationMenu.css';
 
 /**
@@ -10,10 +14,11 @@ import './ConversationMenu.css';
  * ({ value, label, icon }); `onSelect(value)` runs the one picked. Every menu ends with "Hide notes" and
  * "Hide activity", which tick while on and are handled here (see ThreadView).
  */
-export default function ConversationMenu({ options = [], onSelect, className = '' }) {
+export default function ConversationMenu({ options = [], onSelect, className = '', openInNewTab = false }) {
   const view = useThreadView();
   const ref = React.useRef(null);
   const [open, setOpen] = React.useState(false);
+  const migration = !!useActivityNotesPanel();
   return (
     <>
       <button
@@ -31,9 +36,14 @@ export default function ConversationMenu({ options = [], onSelect, className = '
         <Dropdown
           className="conversation-menu"
           variant="icon"
-          options={[...options, ...THREAD_VIEW_OPTIONS]}
+          options={migration ? [...THREAD_VIEW_OPTIONS, ...(openInNewTab ? [OPEN_IN_NEW_TAB] : [])] : [...options, ...THREAD_VIEW_OPTIONS]}
           value={view.selected}
-          onChange={(value) => { setOpen(false); if (!view.toggle(value)) onSelect?.(value); }}
+          onChange={(value) => {
+            setOpen(false);
+            if (view.toggle(value)) return;
+            if (migration && value === OPEN_IN_NEW_TAB.value) window.open(window.location.href, '_blank', 'noopener');
+            else onSelect?.(value);
+          }}
         />
       </Popover>
     </>

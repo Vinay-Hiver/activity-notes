@@ -3,6 +3,8 @@ import { ChannelRightPanel } from '../../patterns/RightPanel/ChannelRightPanel';
 import { statusOptions } from '../../patterns/RightPanel/data/options';
 import { assigneeName, useConversationFields } from '../ConversationFields';
 import { useCurrentUser } from '../CurrentUser';
+import { useActivityNotesPanel } from '../ActivityNotesPanel';
+import { MovedNotice, useMovedDismissed } from '../MovedNotice';
 import { TAGS } from '../data/tags';
 import { CUSTOM_FIELDS } from '../data/customFields';
 import { agentOptionsFor } from '../data/agents';
@@ -16,7 +18,12 @@ const statusLabel = (value) => statusOptions.find((o) => o.value === value)?.lab
  * Every change is also logged as an activity event by whoever is viewing (Email shows them in the thread,
  * where events between two messages or notes are grouped into one summary line).
  */
-export default function ConversationRightPanel({ conversationId, ...panelProps }) {
+export default function ConversationRightPanel({ conversationId, voice, ...panelProps }) {
+  // Email, Slack and Voice get the Activity & Notes section when the page turns it on (the migration page).
+  const mode = useActivityNotesPanel();
+  const eligible = !!mode && (!!voice || panelProps.channel === 'email' || panelProps.channel === 'slack');
+  // migration-1: the Activity & Notes section says it moved, until this user dismisses it.
+  const movedDismissed = useMovedDismissed();
   const { assigneeOf, setAssignee, statusOf, setStatus, tagsOf, setTags, customFieldsOf, setCustomField, addActivity } = useConversationFields();
   const { user } = useCurrentUser();
   const id = conversationId != null ? String(conversationId) : undefined;
@@ -58,8 +65,11 @@ export default function ConversationRightPanel({ conversationId, ...panelProps }
   };
 
   return (
+    <>
     <ChannelRightPanel
       {...panelProps}
+      activityNotes={eligible && (mode === 'redirect' && !movedDismissed)}
+      activityNotesContent={mode === 'redirect' ? <MovedNotice /> : undefined}
       conversationId={id}
       people={agentOptionsFor(user.id)}
       assignee={id ? assigneeOf(id) : undefined}
@@ -72,5 +82,8 @@ export default function ConversationRightPanel({ conversationId, ...panelProps }
       customFields={id ? CUSTOM_FIELDS.map((f) => ({ ...f, value: customFieldsOf(id)[f.id] })) : undefined}
       onCustomFieldChange={id ? changeCustomField : undefined}
     />
+    {/* migration-2 looks for this to know the conversation is in Email, Slack or Voice. After the panel, so the panel's previous sibling is the conversation view. */}
+    {mode === 'announce' && eligible && <span data-migration-eligible hidden />}
+    </>
   );
 }

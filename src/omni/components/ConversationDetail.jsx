@@ -265,6 +265,7 @@ const ConversationDetail = ({ conversation, signatures, setSignatures, defaultSi
            </button>
            <ConversationMenu
              options={EMAIL_MENU}
+             openInNewTab
              onSelect={(value) => {
                const last = conversation.messages[conversation.messages.length - 1]?.id;
                if (value === 'reply' || value === 'reply-all') setActiveReplyId(last);

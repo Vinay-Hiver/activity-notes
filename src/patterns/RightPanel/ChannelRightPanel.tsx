@@ -130,8 +130,14 @@ const EMAIL_HIDDEN_SECTIONS = ['activity']
 const TICKET_SECTIONS = ['customFields']
 
 /** The storybook right panel for one channel: its tab, top section, sub-sections in order and "Customize widgets". */
-export function ChannelRightPanel({ channel, inboxName, unassigned, conversationId, ticketId, assignee, onAssigneeChange, status, onStatusChange, people, tagOptions, tags, onTagsChange, customFields, onCustomFieldChange }: {
+export function ChannelRightPanel({ channel, activityNotes, activityNotesContent, onActivityNotesOpen, inboxName, unassigned, conversationId, ticketId, assignee, onAssigneeChange, status, onStatusChange, people, tagOptions, tags, onTagsChange, customFields, onCustomFieldChange }: {
   channel: ChannelId
+  /** Show the Activity & Notes section (Email, Slack and Voice). Off by default. */
+  activityNotes?: boolean
+  /** Replaces what the Activity & Notes section shows when it is open. */
+  activityNotesContent?: React.ReactNode
+  /** Called when the Activity & Notes section is opened. */
+  onActivityNotesOpen?: () => void
   /** Email only: the conversation is a ticket with this ID, so the panel uses the ticket layout. */
   ticketId?: string
   /** The conversation's assignee (`none` when unassigned), when the caller keeps it. Leave out to let the field manage itself. */
@@ -159,10 +165,13 @@ export function ChannelRightPanel({ channel, inboxName, unassigned, conversation
   const sample = samples[channel]
   const isTicket = channel === 'email' && !!ticketId
   const editableCustomFields = !!customFields && !!onCustomFieldChange
-  const hidden = channel === 'email' ? [...HIDDEN_SECTIONS, ...EMAIL_HIDDEN_SECTIONS] : HIDDEN_SECTIONS
-  const sections = isTicket
+  const hidden = channel === 'email' && !activityNotes ? [...HIDDEN_SECTIONS, ...EMAIL_HIDDEN_SECTIONS] : HIDDEN_SECTIONS
+  const baseSections = isTicket
     ? TICKET_SECTIONS.map((id) => def.sections.find((s) => s.id === id)).filter((s): s is ResolvedSection => !!s)
     : def.sections.filter((s) => !hidden.includes(s.id) || (s.id === 'customFields' && editableCustomFields))
+  // Slack and Voice (which uses the SMS panel) have no Activity & Notes section of their own, so they take Email's.
+  const activitySection = getChannel('email').sections.find((s) => s.id === 'activity')
+  const sections = activityNotes && activitySection && !baseSections.some((s) => s.id === 'activity') ? [...baseSections, activitySection] : baseSections
   const topFields = def.top.fields.filter((f) => f.id !== 'ticketId' || isTicket)
   return (
     <RightPanel key={isTicket ? 'ticket' : channel} aria-label="Details" tabs={def.tabs} customizeWidgets={def.footer.some((f) => f.id === 'customizeWidgets')}>
@@ -186,8 +195,8 @@ export function ChannelRightPanel({ channel, inboxName, unassigned, conversation
       </RightPanelTop>
       {sections.map((s) => s.id === 'customFields' && customFields && onCustomFieldChange ? customFieldsSection(s, customFields, conversationId, onCustomFieldChange) : (
         // Every section starts closed; only Custom fields starts open.
-        <RightPanelSection key={s.id} id={s.id} title={s.title} icon={s.icon} defaultExpanded={false}>
-          <SectionRows section={s} sample={sample} />
+        <RightPanelSection key={s.id} id={s.id} title={s.title} icon={s.icon} defaultExpanded={false} onExpandedChange={s.type === 'activity' && onActivityNotesOpen ? (open) => { if (open) onActivityNotesOpen() } : undefined}>
+          {s.type === 'activity' && activityNotesContent ? activityNotesContent : <SectionRows section={s} sample={s.type === 'activity' && !sample.activity ? { ...sample, activity: samples.email.activity } : sample} />}
         </RightPanelSection>
       ))}
     </RightPanel>
