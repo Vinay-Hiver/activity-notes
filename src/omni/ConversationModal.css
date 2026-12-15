@@ -1,0 +1,40 @@
+/* migration-2: the "Notes and activity now appear in the conversation view" modal. Values read from the Figma frame. */
+.cm {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--slate900) 50%, transparent);
+  font-family: var(--fontFamily);
+  animation: cm-overlay 0.3s ease-out both;
+}
+.cm__dialog {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  max-width: calc(100vw - 32px);
+  border-radius: 12px;
+  background: var(--slateSurfaceWhite);
+  /* Eases in: fades in from slightly smaller, with a long, soft landing. */
+  animation: cm-dialog 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes cm-overlay { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cm-dialog { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cm, .cm__dialog { animation: none; } }
+.cm__animation { flex: none; width: 340px; height: 340px; border-radius: 8px; overflow: hidden; background: var(--slateSurfaceSubtle); }
+.cm__content {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 28px;
+  padding: 20px 12px;
+}
+.cm__text { display: flex; flex-direction: column; gap: 8px; width: 275px; }
+.cm__title { margin: 0; font: var(--fontWeightSemibold, 600) 16px/24px var(--fontFamily); color: var(--slateTextTitle); }
+.cm__body { margin: 0; font: var(--fontWeightRegular, 400) 13px/19px var(--fontFamily); color: var(--slateTextSubtle); }

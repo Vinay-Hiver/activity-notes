@@ -11,6 +11,7 @@ import { CurrentUserProvider } from './omni/CurrentUser.jsx'
 import { ConversationFieldsProvider } from './omni/ConversationFields.jsx'
 import { EmailNotesProvider } from './omni/EmailNotesStore.jsx'
 import { ThreadViewProvider } from './omni/ThreadView.jsx'
+import { ConversationModal } from './omni/ConversationModal.jsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -21,6 +22,7 @@ createRoot(document.getElementById('root')!).render(
           <ThreadViewProvider>
             <CurrentUserProvider>
               <App />
+              <ConversationModal />
             </CurrentUserProvider>
           </ThreadViewProvider>
         </EmailNotesProvider>

@@ -21,7 +21,8 @@ const statusLabel = (value) => statusOptions.find((o) => o.value === value)?.lab
 export default function ConversationRightPanel({ conversationId, voice, ...panelProps }) {
   // Email, Slack and Voice get the Activity & Notes section when the page turns it on (the migration page).
   const mode = useActivityNotesPanel();
-  const eligible = !!mode && (!!voice || panelProps.channel === 'email' || panelProps.channel === 'slack');
+  const inChannel = !!voice || panelProps.channel === 'email' || panelProps.channel === 'slack';
+  const eligible = !!mode && inChannel;
   // migration-1: the Activity & Notes section says it moved, until this user dismisses it.
   const movedDismissed = useMovedDismissed();
   const { assigneeOf, setAssignee, statusOf, setStatus, tagsOf, setTags, customFieldsOf, setCustomField, addActivity } = useConversationFields();
@@ -83,7 +84,7 @@ export default function ConversationRightPanel({ conversationId, voice, ...panel
       onCustomFieldChange={id ? changeCustomField : undefined}
     />
     {/* migration-2 looks for this to know the conversation is in Email, Slack or Voice. After the panel, so the panel's previous sibling is the conversation view. */}
-    {mode === 'announce' && eligible && <span data-migration-eligible hidden />}
+    {inChannel && <span data-migration-eligible hidden />}
     </>
   );
 }
