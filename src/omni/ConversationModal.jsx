@@ -72,7 +72,7 @@ export function ConversationModal() {
         <div className="cm__content">
           <div className="cm__text">
             <h2 id="cm-title" className="cm__title">Notes and activity now appear in the conversation view</h2>
-            <p className="cm__body">No more switching to the right panel. Every note and activity sits between the messages now.</p>
+            <p className="cm__body">Find each note and activity right where it happened, between the messages.</p>
           </div>
           <Button variant="primary" size="xs" onClick={close}>Got it</Button>
         </div>
