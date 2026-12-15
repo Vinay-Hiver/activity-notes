@@ -9,7 +9,7 @@ import './ConversationModal.css';
  * now appear in the conversation view. Once per user, across all channels ("done" lives in memory, so a reload shows it again).
  * The animation on the left plays once (loop off) and rests on its last frame.
  */
-const ANIMATION = '/lottie/notes-activity-fade-in.json';
+const ANIMATION = '/lottie/modal-lottie.json';
 const doneUsers = new Set();
 const listeners = new Set();
 const subscribe = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
