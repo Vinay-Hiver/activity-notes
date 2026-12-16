@@ -82,6 +82,9 @@
 .en-pinned { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 .en-pinned__by { display: flex; align-items: center; gap: 6px; margin: 0; padding: 8px 4px 0; font-size: 12px; line-height: 18px; font-weight: var(--fontWeightMedium); color: var(--slateTextSubtle); }
 .en-pinned__by svg { width: 12px; height: 12px; }
+/* A long pinned note shows 6.5 lines and scrolls inside, so it never pushes the thread far down.
+   One click opens it; the rest of the text scrolls in place. The scroll stays in the note at its ends. */
+.en-pinned .en-note__text.is-open, .en-sticky-pin__text { max-height: 130px; overflow-y: auto; overscroll-behavior: contain; }
 
 /* The pinned note held at the top of the thread once it scrolls away (Figma 86:24707 closed, 86:25469 open).
    A 0-height anchor before the scroller; the card lies over the top of the thread. */
